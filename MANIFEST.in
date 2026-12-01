@@ -1,0 +1,10 @@
+include LICENSE THIRD_PARTY_NOTICES.md
+recursive-include browser/common *.js *.html *.css
+recursive-include browser/chromium *.js *.html *.css manifest.json
+recursive-include browser/firefox *.js *.html *.css manifest.json
+include catalog/hubble.json
+exclude browser/*/local-pairing.json
+
+include AGENTS.md
+recursive-include docs *.md
+include CONTRIBUTING.md SECURITY.md

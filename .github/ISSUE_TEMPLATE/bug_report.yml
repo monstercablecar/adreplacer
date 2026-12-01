@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a reproducible playback, detection, or setup problem.
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Include the on-screen status, steps, and whether regular or private mode was used.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: App version, OS, browser version, and streaming service
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Never attach pairing tokens, local-pairing.json, state.json, cookies, account details, or private documentary files.
