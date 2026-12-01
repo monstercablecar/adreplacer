@@ -31,7 +31,7 @@ def extract(archive, target, expected_sha256):
             # ancestor is created below in a fresh, private temporary directory.
             key = info.filename.casefold()
             mode = info.external_attr >> 16
-            if (not info.filename or path.is_absolute() or '..' in path.parts or
+            if (info.orig_filename != info.filename or not info.filename or path.is_absolute() or '..' in path.parts or
                     path.as_posix() != info.filename or '\\' in info.filename or
                     ':' in info.filename or key in seen or info.is_dir() or
                     stat.S_IFMT(mode) not in (0, stat.S_IFREG) or

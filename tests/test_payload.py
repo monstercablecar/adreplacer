@@ -114,14 +114,14 @@ def test_thin_archive_roundtrip_and_checksum(payload, tmp_path):
 
 
 @pytest.mark.parametrize('names, mode', [(['../escape'], 0), (['/absolute'], 0),
-    (['C:/escape'], 0), (['back\\slash'], 0), (['trailing.'], 0),
+    (['C:/escape'], 0), (['back\\slash'], 0), (['trailing.'], 0), (['nul\x00hidden'],0),
     (['same', 'SAME'], 0), (['a','a/b'],0), (['CON.txt'],0),
     (['link'], stat.S_IFLNK | 0o777)])
 def test_hostile_archives_rejected_before_any_write(tmp_path, names, mode):
     archive = tmp_path / 'payload.zip'
     with zipfile.ZipFile(archive, 'w') as output:
         for name in names:
-            item = zipfile.ZipInfo(name); item.external_attr = mode << 16
+            item = zipfile.ZipInfo(name); item.filename=name; item.external_attr = mode << 16
             output.writestr(item, b'bad')
     dest = tmp_path / 'target'; dest.mkdir()
     with pytest.raises(ValueError): extract(archive, dest, hashlib.sha256(archive.read_bytes()).hexdigest())
