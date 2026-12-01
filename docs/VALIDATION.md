@@ -123,3 +123,29 @@ After installing 0.6.0 and providing reload/permission instructions, the user re
 The user selected PolyForm Noncommercial 1.0.0 after clarification that MIT permits commercial use. The original-source license, package metadata, notices and guides were updated; dependency/media licenses remain separate. A focused publication review found no blocking privacy issue in the 87-file allowlisted snapshot. Old local Git history was excluded. The private staging repository's two initial commits use GitHub no-reply author and committer addresses, and every uploaded blob matched the reviewed source. No films, binaries, private state or pairing data were uploaded.
 
 GitHub Checks run 46549581191 passed all four jobs: Ubuntu and Windows, each on Python 3.11 and 3.14. Linux ran the full Python suite; Windows ran core/bridge/launcher tests; every job ran the JavaScript suite and source-export validation. This establishes CI execution on Windows, not Windows audio, installer or browser-device acceptance. Final repository visibility/protection/reporting state is available from GitHub settings; do not infer completion from prepared checklist boxes.
+
+
+## 2026-12-01 — downloadable installer candidates (0.6.1)
+
+The user authorized public installer distribution including companions. Publication is pending the existing native-distribution, Windows-device and GitHub review gates; no candidate binaries have been uploaded. Work is on `feature/downloadable-installers`.
+
+- Generated companions and deterministic allowlisted source export passed; no media or pairing data included.
+- 96 Python tests passed with the actual Linux audio session available; 56 browser JavaScript tests passed. Audio mutations remain mocked. New tests cover complete directory upgrades, retained previous versions, failed metadata promotion, corrupted/missing/extra/symlink payloads, unsafe ZIP names/types/collisions and checksums.
+- Initial Linux candidate build and packaged disposable install/reinstall, state preservation, companion preparation, temporary shortcuts and Qt app/setup launch smoke passed in paths with spaces/non-ASCII characters. No documentary or user audio was played/muted.
+- An initial sandbox-only Qt run could not connect to the audio server and timed out; it is not counted as a product pass. Re-running with desktop-session access passed. The first suite run during edits found an unallowlisted newly created constraints file; the source manifest was updated and the full suite passed.
+- A wheel built without dependency downloads was installed into an isolated environment outside the repository; the payload module, both companions, 40 metadata entries and release documentation were verified.
+- Actual initial payload inventory recorded 338 ELF/native files in 913 payload files; Qt reported FFmpeg 9.0.1 LGPL 2.1-or-later. Exact component source/license/build/replacement evidence remains incomplete. The thin bootstrap runtime also needs audit.
+- `pip check` passed. Candidate workflow retains read-only contents permission and uploads evidence only; target-platform run results must be appended when observed. Final focused review findings were addressed: retry after first-install failure, canonical path containment, fail-closed missing manifests, and actual self-extractor execution. The first self-extractor smoke found an embedded ZIP destination mismatch; fixed the build staging path and added both-platform full-extractor CI smoke.
+
+These are package/simulated tests, not new live browser skipping or Windows audio acceptance. The existing installed 0.6.0 app and user library were left untouched.
+
+
+Installer PR #4 initially passed all four source CI checks (run 46597050198). Initial Windows candidate unit execution found ZIP reader normalization of a backslash fixture; extraction now rejects normalized original names (also embedded NUL names), and the fixture writes the exact raw name on all platforms. This was a real Windows-runner finding, not ignored or marked passed. Candidate checks are rerun on the corrective commit. Local final Linux full self-extractor plus packaged installation acceptance passed before this narrow guard update; rebuild/recheck follows.
+
+
+Corrective source CI run 46597438195 passed all four jobs; Ubuntu candidate package/actual self-extractor acceptance passed in run 46597438212. Windows built both executables and passed all candidate unit tests, then package smoke exposed the runner's short (8.3) TEMP path versus canonical long-path comparison. The smoke check now uses file identity; it does not suppress installation or launch failures. Final runs also verify that standalone companion archives carry the original LICENSE and explicit browser-approval/restart limitations.
+
+
+Final candidate snapshot **e2b50bdd6ae800ca201eb502804a9098d977478d** passed all four required source jobs in [run 46597979049](https://github.com/monstercablecar/adreplacer/actions/runs/46597979049) and both Ubuntu 22.04/Windows installer build, full self-extractor, disposable install/upgrade/companion/shortcut and packaged Qt launch jobs in [run 46597979098](https://github.com/monstercablecar/adreplacer/actions/runs/46597979098). The corrected Windows identity check passed. Only inventory/checksum evidence artifacts were uploaded. Local final 96 Python + 56 JavaScript tests, wheel/privacy checks, actual self-extractor and full payload acceptance passed. This record is a documentation-only continuation of that tested snapshot; its own required source checks must pass too.
+
+[PR #4](https://github.com/monstercablecar/adreplacer/pull/4) remains open with no eligible approval. Binary publication remains blocked on native-component/source/replacement evidence, real Windows device/audio/permission acceptance, and signing/support decisions. No executable assets, documentary files or private companion copies were published. User's installed 0.6.0 application and media/progress remain unchanged.

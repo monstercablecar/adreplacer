@@ -17,9 +17,11 @@ Replace video-ad breaks with downloaded documentaries while keeping your place. 
 
 No ad requests are blocked. There is no promise that sites cannot detect the overlay. [Site coverage and evidence](docs/SITE-SUPPORT.md) distinguish implemented adapters from live validation.
 
-## Local installation
+## Downloads and installation
 
-Build or obtain a locally prepared `dist/Adreplacer-Setup`, then run it. Setup installs for the current user and prepares browser companion folders. Approve the companion in your browser. The Chromium build requires the broad `debugger` permission for automatic YouTube Skip; the browser may show its debugger warning during an attempt. Firefox retains its existing permissions and DOM fallback; unpublished Chromium packages use Load unpacked, and Firefox temporary add-ons last only until restart. Private windows require the browser's separate extension permission.
+**Downloadable installer candidates are being prepared; no public binary release is approved yet.** Source is available now. See [release status and remaining gates](docs/DOWNLOAD-RELEASE.md). Do not download an executable from an unrelated site.
+
+Build a candidate with `python scripts/build_installer.py`, then run the platform’s `dist/release/Adreplacer-0.6.1-…-Setup` executable (`.exe` on Windows). Setup installs for the current user and prepares browser companion folders. Approve the companion in your browser. The Chromium build requires the broad `debugger` permission for automatic YouTube Skip; the browser may show its debugger warning during an attempt. Firefox retains its existing permissions and DOM fallback; unpublished Chromium packages use Load unpacked, and Firefox temporary add-ons last only until restart. Private windows require the browser's separate extension permission.
 
 [Installation guide](docs/INSTALLER.md) · [Browser setup](docs/BROWSER-COMPANION.md) · [Build guide](docs/BUILDING.md)
 
@@ -57,7 +59,7 @@ Use [the manual test checklist](docs/MANUAL-TESTING.md). Test each browser separ
 - Services need visible, recognizable ad markers. Cross-origin iframe players, closed shadow DOM, and protected/native fullscreen can prevent replacement.
 - Normal stop/failure restores recorded audio mute states and verifies the result; failed recovery keeps the window open for retry. Hard crashes/forced termination can leave sessions muted; recover through the system mixer. Crash-safe audio recovery remains a production gap.
 - Pairing and library state stay in the personal data directory; never share installed companion folders.
-- Windows source exists but no Windows binary/device validation has been completed here.
+- Windows installer build, self-extraction, disposable install/upgrade and Qt launch passed on a GitHub Windows runner. Real Windows audio/device and permission acceptance remain unverified.
 - Source publication and binary publication have separate gates. Bundled dependencies retain their licenses; public binary distribution remains blocked on a complete native-dependency/license compliance review and signing decisions.
 
 [Agent handoff](docs/AGENT-HANDOFF.md) · [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Release checklist](docs/RELEASE-CHECKLIST.md) · [Validation history](docs/VALIDATION.md) · [Existing software research](docs/RESEARCH.md)

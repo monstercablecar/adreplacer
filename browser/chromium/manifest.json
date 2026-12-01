@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Adreplacer Companion",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Offline documentary overlays during video ads. No ad blocking rules.",
   "permissions": [
     "storage",

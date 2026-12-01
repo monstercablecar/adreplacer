@@ -20,7 +20,10 @@
 - [ ] Dependabot updates go through review/tests, not auto-merge
 - [ ] Publish source only after approval; no automatic release/push workflow
 
-## Public binaries (not ready)
+## Public binaries (authorized 2026-12-01; gates pending)
+
+Installer candidates do not satisfy these gates. They also apply to public Actions binary artifacts. The candidate workflow uploads evidence only. See DOWNLOAD-RELEASE.md for the release procedure and actual evidence.
+
 
 - [ ] Complete dependency/native-library license texts, notices, corresponding-source and relinking audit
 - [ ] Validate Windows executable, audio backend and permissions on Windows hardware
@@ -28,5 +31,8 @@
 - [ ] Address/document crash-safe audio recovery and failure limits
 - [ ] Decide signing, distribution, update policy and support commitments
 - [ ] Verify checksum, no media/secrets, fresh-machine installation and uninstall/upgrade paths
+- [ ] PR merged after eligible approval and all required checks; release tag matches that reviewed commit
+- [ ] Verify both thin Setup and complete payload ZIP on each target; publish matching checksums and dependency/source/replacement materials
+- [ ] Publish credential-free companion ZIPs; clearly label unsigned/development installation and Firefox restart limits
 
 Never promote a test count to a claim of universal ad detection, invisible operation, or production readiness.

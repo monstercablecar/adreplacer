@@ -94,8 +94,9 @@ class Setup(QWidget):
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
         self.status.setText('Prepared folder opened and its path copied. Load this folder in the browser; then open companion options.')
     def launch(self):
-        exe=self.root/'app'/('Adreplacer.exe' if sys.platform=='win32' else 'Adreplacer')
-        if not exe.is_file():self.status.setText('Install the desktop app first.');return
+        from .payload import installed_executable
+        try:exe=installed_executable(self.root)
+        except (OSError,ValueError,KeyError):self.status.setText('Install the desktop app first.');return
         try:
             with socket.create_connection(('127.0.0.1',38765),timeout=.5):
                 self.status.setText('An Adreplacer instance is already running. Close its window before starting this installed copy.');return
