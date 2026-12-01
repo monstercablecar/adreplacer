@@ -1,6 +1,6 @@
 # Security reporting and boundaries
 
-This is a local prototype. Do not include credentials, browser cookies, pairing seeds, private library state, or media in issues. Once a GitHub repository exists, enable private vulnerability reporting before publication and use it for exploitable findings. No public reporting address is configured yet.
+This is a local prototype. Do not include credentials, browser cookies, pairing seeds, private library state, or media in issues. Use [GitHub private vulnerability reporting](https://github.com/monstercablecar/adreplacer/security/advisories/new) for exploitable findings. Do not disclose credentials or an exploit in a public issue.
 
 The companion uses exact supported HTTPS hosts. Native commands require a bearer token at an IPv4-loopback-only server; media uses short-lived revocable capabilities. The webpage receives no pairing secret. Pausing/stopping replacement restores original session mute states. Hard crashes or forced termination may still leave audio sessions muted: recover in the system mixer.
 

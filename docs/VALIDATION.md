@@ -116,3 +116,10 @@ Isolated installed-wheel assets and distinct browser permissions verified. Linux
 ### Live user confirmation — 2026-11-30
 
 After installing 0.6.0 and providing reload/permission instructions, the user reported “IT WORKED” in the ongoing Brave/YouTube Skip test. This is live user confirmation of automatic Skip activation, beyond mocked protocol tests. Preserve 0.6.0 as the working baseline. It does not establish every browser/service, private-mode behavior for the new input path, cancellation/resume, fullscreen or every audio-restoration scenario. No runtime changes were made to record this result.
+
+
+## Initial source publication preparation — 2026-11-30
+
+The user selected PolyForm Noncommercial 1.0.0 after clarification that MIT permits commercial use. The original-source license, package metadata, notices and guides were updated; dependency/media licenses remain separate. A focused publication review found no blocking privacy issue in the 87-file allowlisted snapshot. Old local Git history was excluded. The private staging repository's two initial commits use GitHub no-reply author and committer addresses, and every uploaded blob matched the reviewed source. No films, binaries, private state or pairing data were uploaded.
+
+GitHub Checks run 46549581191 passed all four jobs: Ubuntu and Windows, each on Python 3.11 and 3.14. Linux ran the full Python suite; Windows ran core/bridge/launcher tests; every job ran the JavaScript suite and source-export validation. This establishes CI execution on Windows, not Windows audio, installer or browser-device acceptance. Final repository visibility/protection/reporting state is available from GitHub settings; do not infer completion from prepared checklist boxes.

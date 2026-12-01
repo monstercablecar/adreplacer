@@ -1,5 +1,7 @@
 # Adreplacer
 
+[![Checks](https://github.com/monstercablecar/adreplacer/actions/workflows/checks.yml/badge.svg)](https://github.com/monstercablecar/adreplacer/actions/workflows/checks.yml)
+
 Replace video-ad breaks with downloaded documentaries while keeping your place. A Python/Qt desktop library supplies local playback and audio control; a browser companion places the documentary over the active video player.
 
 **Experimental prototype — not a production release.** Original source is available under [PolyForm Noncommercial 1.0.0](LICENSE): free for permitted noncommercial use, modification and sharing; commercial use is not granted. This is source-available software, not MIT or OSI-approved open source. Documentaries are never included in source or installers. YouTube automatic Skip is user-confirmed working in Brave with 0.6.0; other browser/service combinations still need validation; Windows runtime and most service/browser combinations still need manual validation.
