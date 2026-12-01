@@ -22,7 +22,7 @@ A normal public one-click browser installation requires distribution through the
 
 ## Windows
 
-The same installer source is included. Build on Windows with `python scripts/build_installer.py` after installing development dependencies to produce a version/platform-named Setup `.exe` in `dist/release/`. A Windows executable has **not** been built or tested on this Linux host. Automatic pairing seeds are intentionally disabled on Windows until user-only ACL handling is validated; manual pairing remains available there.
+The same installer source is included. Build on Windows with `python scripts/build_installer.py` after installing development dependencies to produce a version/platform-named Setup `.exe` in `dist/release/`. The Windows installer and payload were built and passed self-extraction, disposable installation/upgrade and Qt launch checks on a GitHub Windows runner. Real Windows device/audio and owner-only permission acceptance remain unverified. Automatic pairing seeds are intentionally disabled on Windows until user-only ACL handling is validated; manual pairing remains available there.
 
 ## Existing app and upgrades
 

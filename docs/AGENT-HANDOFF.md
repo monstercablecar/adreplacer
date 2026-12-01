@@ -17,7 +17,7 @@ Read AGENTS.md first. The user authorized publishing the source to monstercablec
 - Tubi is enabled with player-label detection; a live ad was not observed during inspection.
 - Plex free VOD has an adapter based on an observed ad message just below the video and an observed transition to normal content. End-to-end replacement still requires user testing.
 - All other services are conservative default-enabled adapters requiring live acceptance. See SITE-SUPPORT.md.
-- Linux packaged execution has been exercised locally. Windows source/build recipes exist; Windows runtime remains unverified.
+- Linux packaged execution has been exercised locally. Windows 0.6.1 installer build, actual self-extraction, disposable installation/upgrade and Qt launch passed on a hosted Windows runner; real Windows device/audio/permission acceptance remains unverified.
 
 ## Immediate next steps
 
@@ -50,3 +50,6 @@ The GitHub repository starts with a clean PolyForm Noncommercial source snapshot
 ## Installer consultation record (2026-12-01)
 
 This is a new packaging/distribution task, separate from prior Skip/audio/publication tasks. Architecture review used consultation 1/2: astra_reviewer, configured gpt-6-astra/medium; observed host execution model metadata unavailable. It required complete onedir payload staging, native distribution evidence, Windows acceptance, browser approval, and a reviewed merged commit. Final focused review used consultation 2/2 with the same configuration; host execution metadata remained unavailable. It found interrupted-first-install retry, lexical executable containment, missing-manifest fallback and absent thin-extractor acceptance. Each was corrected with regressions/full-extractor smoke coverage. Both automatic consultations are now used; no further specialist call without user approval. The review permits the normal source PR process only after fixes/checks, not binary publication. Do not reset this task budget across turns.
+
+
+Installer candidate source PR #4 is open: https://github.com/monstercablecar/adreplacer/pull/4. Source commit e2b50bdd6ae800ca201eb502804a9098d977478d passed all four required source jobs (46597979049) and both actual Linux/Windows installer jobs (46597979098). No eligible GitHub approval exists, so main remains blocked; no binary assets were uploaded. Final results are recorded in the PR and local ignored publication receipt. A documentation-only continuation may follow that tested snapshot; do not present stale build hashes as the later source revision. Both packaging consultations remain exhausted.
