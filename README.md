@@ -17,9 +17,11 @@ Replace video-ad breaks with downloaded documentaries while keeping your place. 
 
 No ad requests are blocked. There is no promise that sites cannot detect the overlay. [Site coverage and evidence](docs/SITE-SUPPORT.md) distinguish implemented adapters from live validation.
 
-## Local installation
+## Downloads and installation
 
-Build or obtain a locally prepared `dist/Adreplacer-Setup`, then run it. Setup installs for the current user and prepares browser companion folders. Approve the companion in your browser. The Chromium build requires the broad `debugger` permission for automatic YouTube Skip; the browser may show its debugger warning during an attempt. Firefox retains its existing permissions and DOM fallback; unpublished Chromium packages use Load unpacked, and Firefox temporary add-ons last only until restart. Private windows require the browser's separate extension permission.
+**Downloadable installer candidates are being prepared; no public binary release is approved yet.** Source is available now. See [release status and remaining gates](docs/DOWNLOAD-RELEASE.md). Do not download an executable from an unrelated site.
+
+Build a candidate with `python scripts/build_installer.py`, then run the platform’s `dist/release/Adreplacer-0.6.1-…-Setup` executable (`.exe` on Windows). Setup installs for the current user and prepares browser companion folders. Approve the companion in your browser. The Chromium build requires the broad `debugger` permission for automatic YouTube Skip; the browser may show its debugger warning during an attempt. Firefox retains its existing permissions and DOM fallback; unpublished Chromium packages use Load unpacked, and Firefox temporary add-ons last only until restart. Private windows require the browser's separate extension permission.
 
 [Installation guide](docs/INSTALLER.md) · [Browser setup](docs/BROWSER-COMPANION.md) · [Build guide](docs/BUILDING.md)
 

@@ -2,6 +2,7 @@
 .github/dependabot.yml
 .github/pull_request_template.md
 .github/workflows/checks.yml
+.github/workflows/installer-candidates.yml
 .gitignore
 AGENTS.md
 CONTRIBUTING.md
@@ -18,6 +19,7 @@ adreplacer/bridge.py
 adreplacer/core.py
 adreplacer/detection.py
 adreplacer/install.py
+adreplacer/payload.py
 adreplacer/setup_ui.py
 adreplacer/test_launcher.py
 adreplacer_launcher.py
@@ -58,6 +60,7 @@ docs/AGENT-HANDOFF.md
 docs/ARCHITECTURE.md
 docs/BROWSER-COMPANION.md
 docs/BUILDING.md
+docs/DOWNLOAD-RELEASE.md
 docs/INSTALLER.md
 docs/MANUAL-TESTING.md
 docs/PREPARATION-AUDIT.md
@@ -67,11 +70,15 @@ docs/SITE-SUPPORT.md
 docs/SOURCING.md
 docs/VALIDATION.md
 pyproject.toml
+scripts/build-constraints.txt
 scripts/build_companions.py
 scripts/build_installer.py
 scripts/collect_notices.py
 scripts/download.py
+scripts/installer_bootstrap.py
+scripts/inventory_payload.py
 scripts/package_source.py
+scripts/smoke_installer.py
 scripts/source_hubble.py
 setup.py
 start-background-linux.sh
@@ -83,5 +90,6 @@ tests/test_bridge.py
 tests/test_core.py
 tests/test_install.py
 tests/test_launcher.py
+tests/test_payload.py
 tests/test_release.py
 tests/test_ui.py

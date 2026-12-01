@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import pytest
 from adreplacer.install import private_directory,install_executable,prepare_companions,verify_media,register_media,write_launcher
@@ -27,9 +28,11 @@ def test_prepared_companions_are_private_and_seed_is_not_web_accessible(tmp_path
     dest=prepare_companions(root,state.token)
     for browser in ('chromium','firefox'):
         folder=dest/browser;seed=folder/'local-pairing.json'
-        assert json.loads(seed.read_text())['token']==state.token
-        assert seed.stat().st_mode&0o777==0o600
-        assert folder.stat().st_mode&0o777==0o700
+        if os.name=='nt':assert not seed.exists()  # Manual pairing until ACL acceptance.
+        else:
+            assert json.loads(seed.read_text())['token']==state.token
+            assert seed.stat().st_mode&0o777==0o600
+            assert folder.stat().st_mode&0o777==0o700
         manifest=json.loads((folder/'manifest.json').read_text())
         assert not any('local-pairing.json' in r['resources'] for r in manifest['web_accessible_resources'])
     assert not Path('browser/chromium/local-pairing.json').exists()
@@ -89,7 +92,7 @@ def test_desktop_shortcut_opens_interface_instead_of_background(tmp_path):
     from adreplacer.install import write_desktop_shortcut
     shortcut=write_desktop_shortcut(tmp_path/'Adreplacer',tmp_path/'data',tmp_path/'Desktop')
     text=shortcut.read_text();assert '--run --data-dir' in text and '--background' not in text
-    assert shortcut.stat().st_mode & 0o100
+    if os.name!='nt':assert shortcut.stat().st_mode & 0o100
 
 
 def test_plex_companion_permissions_are_hosted_desktop_only():
@@ -108,7 +111,7 @@ def test_plex_companion_permissions_are_hosted_desktop_only():
 def test_test_shortcut_preserves_unowned_and_rejects_links(tmp_path):
     from adreplacer.install import write_test_shortcut
     directory=tmp_path/'Desktop';directory.mkdir()
-    shortcut=directory/'adreplacer-test.desktop';shortcut.write_text('user shortcut')
+    shortcut=directory/('Adreplacer Test.cmd' if os.name=='nt' else 'adreplacer-test.desktop');shortcut.write_text('user shortcut')
     with pytest.raises(ValueError):write_test_shortcut(tmp_path/'app',directory)
     assert shortcut.read_text()=='user shortcut'
     shortcut.unlink();target=tmp_path/'keep';target.write_text('X-Adreplacer-Owned=true')
@@ -120,9 +123,9 @@ def test_test_shortcut_preserves_unowned_and_rejects_links(tmp_path):
 def test_test_shortcut_quotes_path_and_is_executable(tmp_path):
     from adreplacer.install import write_test_shortcut
     shortcut=write_test_shortcut(tmp_path/'space app',tmp_path/'Desktop')
-    assert 'Name=Adreplacer Test' in shortcut.read_text()
+    assert ('rem Adreplacer-owned' if os.name=='nt' else 'Name=Adreplacer Test') in shortcut.read_text()
     assert '"'+str(tmp_path/'space app')+'" --test-services --browser brave' in shortcut.read_text()
-    assert shortcut.stat().st_mode&0o100
+    if os.name!='nt':assert shortcut.stat().st_mode&0o100
     with pytest.raises(ValueError):write_test_shortcut('bad\npath',tmp_path/'Desktop')
 
 

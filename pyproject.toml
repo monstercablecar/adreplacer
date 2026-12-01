@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "adreplacer"
-version = "0.6.0"
+version = "0.6.1"
 description = "Local desktop ad breaks, replaced with documentary viewing"
 requires-python = ">=3.11"
 license = "PolyForm-Noncommercial-1.0.0"

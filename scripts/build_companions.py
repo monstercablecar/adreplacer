@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sites=['www.primevideo.com','primevideo.com','www.youtube.com','play.hbomax.com','www.hbomax.com','play.max.com','www.max.com','www.hulu.com','www.peacocktv.com','www.paramountplus.com','tubitv.com','www.tubitv.com']
 matches=['https://'+host+'/*' for host in sites]+['https://www.amazon.com/gp/video/*','https://app.plex.tv/desktop/*']
 resource_matches=['https://'+host+'/*' for host in sites]+['https://www.amazon.com/*','https://app.plex.tv/*']
-base=dict(manifest_version=3,name='Adreplacer Companion',version='0.6.0',description='Offline documentary overlays during video ads. No ad blocking rules.',
+base=dict(manifest_version=3,name='Adreplacer Companion',version='0.6.1',description='Offline documentary overlays during video ads. No ad blocking rules.',
           permissions=['storage'],host_permissions=['http://127.0.0.1/*']+matches,
           content_scripts=[dict(matches=matches,js=['sites.js','content.js'],run_at='document_idle')],
           web_accessible_resources=[dict(resources=['overlay.html','overlay.js','overlay.css'],matches=resource_matches)],

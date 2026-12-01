@@ -123,3 +123,18 @@ After installing 0.6.0 and providing reload/permission instructions, the user re
 The user selected PolyForm Noncommercial 1.0.0 after clarification that MIT permits commercial use. The original-source license, package metadata, notices and guides were updated; dependency/media licenses remain separate. A focused publication review found no blocking privacy issue in the 87-file allowlisted snapshot. Old local Git history was excluded. The private staging repository's two initial commits use GitHub no-reply author and committer addresses, and every uploaded blob matched the reviewed source. No films, binaries, private state or pairing data were uploaded.
 
 GitHub Checks run 46549581191 passed all four jobs: Ubuntu and Windows, each on Python 3.11 and 3.14. Linux ran the full Python suite; Windows ran core/bridge/launcher tests; every job ran the JavaScript suite and source-export validation. This establishes CI execution on Windows, not Windows audio, installer or browser-device acceptance. Final repository visibility/protection/reporting state is available from GitHub settings; do not infer completion from prepared checklist boxes.
+
+
+## 2026-12-01 — downloadable installer candidates (0.6.1)
+
+The user authorized public installer distribution including companions. Publication is pending the existing native-distribution, Windows-device and GitHub review gates; no candidate binaries have been uploaded. Work is on `feature/downloadable-installers`.
+
+- Generated companions and deterministic allowlisted source export passed; no media or pairing data included.
+- 94 Python tests passed with the actual Linux audio session available; 56 browser JavaScript tests passed. Audio mutations remain mocked. New tests cover complete directory upgrades, retained previous versions, failed metadata promotion, corrupted/missing/extra/symlink payloads, unsafe ZIP names/types/collisions and checksums.
+- Initial Linux candidate build and packaged disposable install/reinstall, state preservation, companion preparation, temporary shortcuts and Qt app/setup launch smoke passed in paths with spaces/non-ASCII characters. No documentary or user audio was played/muted.
+- An initial sandbox-only Qt run could not connect to the audio server and timed out; it is not counted as a product pass. Re-running with desktop-session access passed. The first suite run during edits found an unallowlisted newly created constraints file; the source manifest was updated and the full suite passed.
+- A wheel built without dependency downloads was installed into an isolated environment outside the repository; the payload module, both companions, 40 metadata entries and release documentation were verified.
+- Actual initial payload inventory recorded 338 ELF/native files in 913 payload files; Qt reported FFmpeg 9.0.1 LGPL 2.1-or-later. Exact component source/license/build/replacement evidence remains incomplete. The thin bootstrap runtime also needs audit.
+- `pip check` passed. Candidate workflow retains read-only contents permission and uploads evidence only; target-platform run results must be appended when observed. Final focused review findings were addressed: retry after first-install failure, canonical path containment, fail-closed missing manifests, and actual self-extractor execution. The first self-extractor smoke found an embedded ZIP destination mismatch; fixed the build staging path and added both-platform full-extractor CI smoke.
+
+These are package/simulated tests, not new live browser skipping or Windows audio acceptance. The existing installed 0.6.0 app and user library were left untouched.

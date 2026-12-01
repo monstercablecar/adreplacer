@@ -18,7 +18,7 @@ class BuildPy(build_py):
             for name in names:shutil.copy2(source/name,dest/name)
         (target/'catalog').mkdir(parents=True,exist_ok=True)
         shutil.copy2(root/'catalog/hubble.json',target/'catalog/hubble.json')
-        DOCUMENTATION=('ARCHITECTURE.md','AGENT-HANDOFF.md','MANUAL-TESTING.md','RELEASE-CHECKLIST.md','SITE-SUPPORT.md','INSTALLER.md','BUILDING.md','SOURCING.md','PREPARATION-AUDIT.md','VALIDATION.md')
+        DOCUMENTATION=('ARCHITECTURE.md','AGENT-HANDOFF.md','MANUAL-TESTING.md','RELEASE-CHECKLIST.md','SITE-SUPPORT.md','INSTALLER.md','BUILDING.md','DOWNLOAD-RELEASE.md','SOURCING.md','PREPARATION-AUDIT.md','VALIDATION.md')
         (target/'docs').mkdir(parents=True,exist_ok=True)
         for name in DOCUMENTATION:
             shutil.copy2(root/'docs'/name,target/'docs'/name)

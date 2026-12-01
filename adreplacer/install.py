@@ -12,7 +12,7 @@ import time
 from urllib.parse import urlsplit
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
-VERSION='0.6.0'
+VERSION='0.6.1'
 COMPANION_FILES=('background.js','input.js','content.js','sites.js','overlay.html','overlay.js','overlay.css','options.html','options.js','options.css','manifest.json')
 
 def resources():
@@ -121,6 +121,16 @@ def prepare_companions(data_dir,token,source=None):
     return target
 
 def install_executable(data_dir,source_executable,resource_dir=None):
+    # New release builds use a replaceable shared-library directory. Legacy local
+    # onefile builds retain their upgrade path; never copy only an onedir launcher.
+    from .payload import MANIFEST, install_payload
+    payload=Path(source_executable).absolute().parent
+    # PyInstaller onedir stores its runtime beside the launcher. Loss of the
+    # manifest must never select the legacy single-file copy path.
+    if (payload/'_internal').is_dir() and not (payload/MANIFEST).is_file():
+        raise ValueError('Directory application payload is missing its required manifest')
+    if (payload/MANIFEST).exists():
+        return install_payload(data_dir,payload,resource_dir)
     data_dir=private_directory(data_dir);marker=data_dir/'installation.json'
     if marker.exists():
         reject_links(marker)
@@ -143,7 +153,7 @@ def install_executable(data_dir,source_executable,resource_dir=None):
     atomic_file(marker,json.dumps({'product':'Adreplacer','version':VERSION,'status':'installed','executable':str(executable)}).encode())
     return executable
 
-DOCUMENTATION=('ARCHITECTURE.md','AGENT-HANDOFF.md','MANUAL-TESTING.md','RELEASE-CHECKLIST.md','SITE-SUPPORT.md','INSTALLER.md','BUILDING.md','SOURCING.md','PREPARATION-AUDIT.md','VALIDATION.md')
+DOCUMENTATION=('ARCHITECTURE.md','AGENT-HANDOFF.md','MANUAL-TESTING.md','RELEASE-CHECKLIST.md','SITE-SUPPORT.md','INSTALLER.md','BUILDING.md','DOWNLOAD-RELEASE.md','SOURCING.md','PREPARATION-AUDIT.md','VALIDATION.md')
 
 def install_documentation(data_dir,source=None):
     """Expose bundled handoff notes beside the installed executable, never user data."""

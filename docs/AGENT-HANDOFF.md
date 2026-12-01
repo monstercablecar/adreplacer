@@ -1,8 +1,12 @@
 # Agent handoff
 
-Read AGENTS.md first. The user authorized publishing the source to monstercablecar/adreplacer on November 30, 2026 and explicitly selected PolyForm Noncommercial 1.0.0. Publish a clean snapshot, retaining earlier MIT history locally. Documentary uploads, browser-store publication and public binaries are not authorized by this source publication. Check the remote for current publication/check status.
+Read AGENTS.md first. The user authorized publishing the source to monstercablecar/adreplacer on November 30, 2026 and explicitly selected PolyForm Noncommercial 1.0.0. Publish a clean snapshot, retaining earlier MIT history locally. The user subsequently authorized public downloadable installers including browser companion packages on December 1, 2026. Documentary uploads and browser-store publication remain outside that authorization. Binary release gates still apply. Check the remote for current publication/check status.
 
 ## Current status
+
+- 0.6.1 installer candidates use a thin self-extractor plus a hash-manifested complete shared-library payload. Installs stage unique version folders and select them only after verification; previous versions remain intact. Browser Skip behavior is unchanged from 0.6.0. The installed 0.6.0 application is not changed by these candidate builds.
+- Source publication completed on GitHub. Main requires one eligible PR approval, four CI jobs, up-to-date branches and resolved discussions, with admin bypass disabled. Preserve these protections. The installer change must go through a reviewed PR; an agent review does not satisfy GitHub approval.
+- Candidate CI builds and tests Linux/Windows, uploading evidence only. Do not upload candidate binaries as Actions artifacts: their native redistribution gate applies there too. See DOWNLOAD-RELEASE.md for exact remaining blockers.
 
 - Version 0.6.0: authorized Chromium browser-level Skip input is implemented and final review findings are addressed; Firefox retains storage-only permission/DOM fallback. User confirmed live YouTube automatic Skip worked in the ongoing Brave test on November 30, 2026. See ARCHITECTURE.md for broad permission, validation, cancellation and residual races.
 - Previous 0.5.4: YouTube end cards with a visible enabled Skip retain replacement and click retries; inactive desktop replies show a transient connection status. Audio restoration reads back mute states and retains failed recovery records; Linux identity uses stream generation/client rather than mutable display labels. The desktop retries a temporarily unavailable bridge port while open, avoiding a permanently disconnected restart. Live Skip and the historical audio failure remain unproven.
@@ -21,7 +25,7 @@ Read AGENTS.md first. The user authorized publishing the source to monstercablec
 2. Preserve the user-confirmed working 0.6.0 Brave Skip path. Extend acceptance to repeated ads, cancellation/resume, fullscreen, other Chromium browsers, and audio restoration; record each result separately.
 3. Test ad start/end, renderer loss, tab switching, fullscreen, queue transitions, and original audio restoration on each target browser.
 4. Complete native-dependency license/source/relinking review and crash-safe audio recovery before calling the app production-ready.
-5. Complete the authorized first source publication: verify remote CI, private vulnerability reporting and branch protections. Do not upload documentaries, installed pairing folders or public binaries.
+5. Complete the newly authorized binary release gates in DOWNLOAD-RELEASE.md. Source is already public; do not upload films, installed pairing folders, or binaries with incomplete dependency evidence.
 
 ## Evidence and consultation tracking
 
@@ -42,3 +46,7 @@ User subsequently confirmed loaded 0.5.4 still detects Skip but does not activat
 The user approved two further Chromium-input consultations: security architecture and final review (both now used). Final review found failed detach → later external detach → Resume could leave the operation slot blocked; fixed by retiring only finished, unowned operations, with regression. Do not initiate another continuing-Skip consultation without approval. Configured specialists were gpt-6-astra/medium; actual execution metadata unavailable.
 
 The GitHub repository starts with a clean PolyForm Noncommercial source snapshot. Earlier local development history (including earlier MIT notices and private commit email) must stay unpublished. Use the GitHub main history for future branches; never push archived local history. Repository protections and CI are separate from the agent-review procedures above.
+
+## Installer consultation record (2026-12-01)
+
+This is a new packaging/distribution task, separate from prior Skip/audio/publication tasks. Architecture review used consultation 1/2: astra_reviewer, configured gpt-6-astra/medium; observed host execution model metadata unavailable. It required complete onedir payload staging, native distribution evidence, Windows acceptance, browser approval, and a reviewed merged commit. Final focused review used consultation 2/2 with the same configuration; host execution metadata remained unavailable. It found interrupted-first-install retry, lexical executable containment, missing-manifest fallback and absent thin-extractor acceptance. Each was corrected with regressions/full-extractor smoke coverage. Both automatic consultations are now used; no further specialist call without user approval. The review permits the normal source PR process only after fixes/checks, not binary publication. Do not reset this task budget across turns.
