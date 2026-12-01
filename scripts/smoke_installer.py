@@ -25,7 +25,10 @@ def main():
         (data).mkdir();(data/'state.json').write_text('{"preserved":true}')
         first=install_executable(data,payload/manifest['executable'],resources)
         second=install_executable(data,payload/manifest['executable'],resources)
-        assert installed_executable(data)==second and first.is_file()
+        # Hosted Windows TEMP can use an 8.3 alias. The resolver returns the
+        # canonical long path; compare file identity rather than path spelling.
+        assert first.is_file()
+        assert installed_executable(data).samefile(second)
         assert json.loads((data/'state.json').read_text())=={'preserved':True}
         prepare_companions(data,'disposable-test-token',resources/'browser')
         for browser in ('chromium','firefox'):

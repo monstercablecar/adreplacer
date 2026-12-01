@@ -49,6 +49,28 @@ def dereference_internal_links(root):
         path.unlink();path.write_bytes(data);path.chmod(mode&0o777)
 
 
+def companion_archive(browser, output):
+    """Shareable extension source must carry its own license and install limits."""
+    if browser not in ('chromium','firefox'):raise ValueError('Unknown companion')
+    with tempfile.TemporaryDirectory() as temporary:
+        target=Path(temporary)
+        stage_companions(ROOT/'browser',target)
+        folder=target/browser
+        shutil.copy2(ROOT/'LICENSE',folder/'LICENSE')
+        (folder/'README.txt').write_text(
+            'Adreplacer Companion - development package\n'
+            'PolyForm Noncommercial 1.0.0; see LICENSE. No commercial-use grant.\n'
+            'Install the desktop companion separately and pair this browser.\n'
+            'Chrome/Brave/Edge: Extensions > Developer mode > Load unpacked.\n'
+            'Chromium requests storage and the broad debugger permission for YouTube Skip.\n'
+            'Firefox: about:debugging > This Firefox > Load Temporary Add-on > manifest.json.\n'
+            'Firefox temporary installation expires at restart; storage permission only.\n'
+            'Private windows need separate browser approval. No browser policy is changed.\n'
+            'These generic files contain no private pairing seed. Never share installed copies.\n'
+            'https://github.com/monstercablecar/adreplacer\n',encoding='utf-8')
+        return archive_files(folder,output)
+
+
 def main():
     sys.path.insert(0,str(ROOT))
     from scripts.package_source import source_files
@@ -82,10 +104,7 @@ def main():
     payload_zip=archive_files(payload,release/(label+'-payload.zip'))
     products=[payload_zip]
     for browser in ('chromium','firefox'):
-        with tempfile.TemporaryDirectory(dir=ROOT/'build') as temporary:
-            target=Path(temporary)
-            stage_companions(ROOT/'browser',target)
-            products.append(archive_files(target/browser,release/f'Adreplacer-Companion-{VERSION}-{browser}-unpacked.zip'))
+        products.append(companion_archive(browser,release/f'Adreplacer-Companion-{VERSION}-{browser}-unpacked.zip'))
     with tempfile.TemporaryDirectory(dir=ROOT/'build') as temporary:
         stage=Path(temporary)
         config={'sha256':hashlib.sha256(payload_zip.read_bytes()).hexdigest(),'executable':executable}

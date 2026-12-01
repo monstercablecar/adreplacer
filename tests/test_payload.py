@@ -113,6 +113,18 @@ def test_thin_archive_roundtrip_and_checksum(payload, tmp_path):
     with pytest.raises(ValueError): extract(archive, dest, '0' * 64)
 
 
+def test_companion_downloads_include_license_and_approval_limits(tmp_path):
+    from scripts.build_installer import companion_archive,ROOT
+    from adreplacer.install import COMPANION_FILES
+    for browser in ('chromium','firefox'):
+        archive=companion_archive(browser,tmp_path/(browser+'.zip'))
+        with zipfile.ZipFile(archive) as package:
+            assert set(package.namelist())==set(COMPANION_FILES)|{'LICENSE','README.txt'}
+            assert package.read('LICENSE')==(ROOT/'LICENSE').read_bytes()
+            assert b'debugger permission' in package.read('README.txt')
+            assert b'expires at restart' in package.read('README.txt')
+
+
 @pytest.mark.parametrize('names, mode', [(['../escape'], 0), (['/absolute'], 0),
     (['C:/escape'], 0), (['back\\slash'], 0), (['trailing.'], 0), (['nul\x00hidden'],0),
     (['same', 'SAME'], 0), (['a','a/b'],0), (['CON.txt'],0),
